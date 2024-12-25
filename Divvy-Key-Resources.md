@@ -8,7 +8,7 @@
 [Demo Video](https://drive.google.com/file/d/1no2jdNaksYUIoHvHWFdyEWXoQArlFvnG/view?usp=sharing) 
 
 # Requirements
-## 2.1 Key User Stories
+##  Key User Stories
 | User Story | Status |
 |------------------|------------------|
 | As a person living with roommates, I want to be able to upload a photo of my receipt, select items by roommate, and accurately split the bill between everyone, including tax. (Shallow trench)   | Met *Shallow Trench   |
@@ -17,14 +17,14 @@
 | As a user, I want the OCR to be able to read receipts of up to 100 items  | Met  |
 | As a college student, I want to be able to easily send my share of the bill via venmo or zelle to my roommates.  | Met, venmo integrated  |
 
-# 5. Design
+#  Design
 ## Design Narrative
 For our final marketecture diagram, we chose to switch from a vertical layout to a horizontal layout with each major component having origin and destination arrows to show the flow of our mobile app. The app first begins with a connection of our React Native code to expo go through a command line instruction and then proceeds to send a photo of a grocery receipt to an S3 Bucket (divvybucket1) to AWS Textract, an OCR tool, to pull the text off of the receipt which then gets sent back to the app. From there, the raw text is sent to a DyanmoDB to be stored and then it is sent to Google AI where Google AI outputs a json like object which is processed in our React Native code so that the user can see the list of items, assign responsibility, and then go to the venmo payment page. On the venmo payment page, they choose who paid, define their venmo receipient's address, choose the method of sending and then we send a link through the phone's default messaging app with a link to pay on venmo. When the user clicks the link, it opens venmo on their phone with the entire payment process pre-filled so all they had to do is hit pay. 
 
-## 5.2 Design Diagram
+## Design Diagram
 [Design_Diagram](https://github.com/user-attachments/assets/17dd55e6-4752-4c1f-96b1-c93630e3521d)
 
-# 6. Implementation
+#  Implementation
 ## 6.1 Development Environment
 * React Native
 * Expo Go
@@ -34,11 +34,11 @@ For our final marketecture diagram, we chose to switch from a vertical layout to
 * Amazon Textract
 * Venmo API
 
-## 6.2 Implementation Challenges
+## Implementation Challenges
 One of the biggest obstacles we ran into during implementation was getting some of the styling to work across all different devices. All 3 of our mobile devices have different widths, and the styling only worked as intended on some of the devices. We had to rewrite our styling and architecture for the summary page in order to account for this.
 Another problem that we ran into was integrating Amazon Textract. AWS was something that we had never worked with before, and using Lambda functions to integrate Textract was difficult. Tutorials helped us out a lot and it took a lot of time to learn the ins and outs of AWS.
 
-## 6.3 Code Samples
+##  Code Samples
 Prompt engineering was a very important part of our project. This is what we asked Google AI to do with the raw text from Textract:
 
 ```const prompt = `"extractedText":"${extractedText}"
@@ -91,30 +91,28 @@ Another code snippet that is important is the Venmo link generation:
 ```
 
 
-## 6.4 User Interface
+##  User Interface
 1. Home / Upload Page: [Divvy_Home_Page](https://github.com/user-attachments/assets/0bda7f7f-c690-40e8-bd25-9aa4363fb8ee)
 2. Items Page: [Divvy_Items_Page](https://github.com/user-attachments/assets/dac93d15-cefb-4245-89a0-0977bef89055)
 3. Breakdown Page: [Divvy_Breakdown_Page](https://github.com/user-attachments/assets/9d212419-3a42-46c7-b81b-d275542425b8)
 4. Venmo Modal: [Divvy_Venmo_Modal](https://github.com/user-attachments/assets/16c03d76-1e67-4eca-b49a-848e6129a8d0)
 
-# 7. Testing
-## 7.1 Test Scenarios
-[Test Scenarios](https://github.com/CSC4790-Fall2024-Org/Grocery-Receipt-App/wiki/Release-3-Documentation#2-test-cases)
-
-## 7.2 Alpha Test Results
-[Alpha Tests](https://github.com/CSC4790-Fall2024-Org/Grocery-Receipt-App/wiki/Release-3-Documentation#3-alpha-testers)
-
-## 7.3 Known Issues
-[Radio button bug](https://github.com/orgs/CSC4790-Fall2024-Org/projects/12/views/1?pane=issue&itemId=90460556&issue=CSC4790-Fall2024-Org%7CGrocery-Receipt-App%7C51)
-[Fake item generation bug](https://github.com/orgs/CSC4790-Fall2024-Org/projects/12/views/1?pane=issue&itemId=90460640&issue=CSC4790-Fall2024-Org%7CGrocery-Receipt-App%7C52)
+# Testing
+## Test Scenarios + Alpha Test Results
+[Test Scenarios](https://github.com/JadenBresciaVillanova/Divvy/wiki/Testing-Page)
 
 
-# 9. Project Retrospective
-## 9.1 Reflection
+##  Known Issues
+[Radio button bug](https://github.com/JadenBresciaVillanova/Divvy/issues/13)
+[Fake item generation bug](https://github.com/JadenBresciaVillanova/Divvy/issues/14)
+
+
+#  Project Retrospective
+## Reflection
 - What went well: Finished everything we included in our limited and ambitious scope. We made an end to end working mobile app.
 - What could be improved for a future project: Less reliance on things we may have to pay for in the future (Google AI/AWS Services)
 - What "lessons learned" will you carry forward with you from this experience: Before you start coding flush out how both the styling and architecture will work on a given page. Work in chunks, we first got the upload functionality then AWS Textract working then Google AI working. Doing necessary research into external tools was pivotal to our groups success when we first uploaded a receipt to ChatGPT it failed, but we kept looking for alternative solutions. Since we worked on a mobile app, factor in different screen sizes (use % in styling not fixed values!), Dribble is a great source for UI ideas. 
 
-## 9.2 Curriculum
+## Curriculum
 - Which topics were most useful for your senior project: Platform Based Computing (React Native Development/Expo Go/Passing Info Page to Page), Software Engineering (Agile Development/Teamwork), Applied Machine Learning (Implementing AI into Code) 
 - Are there any additional topics you recommend for inclusion in the course: Researching and Connecting APIs to your Mobile App, 
