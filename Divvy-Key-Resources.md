@@ -103,8 +103,8 @@ Another code snippet that is important is the Venmo link generation:
 
 
 ##  Known Issues
-[Radio button bug](https://github.com/JadenBresciaVillanova/Divvy/issues/13)
-[Fake item generation bug](https://github.com/JadenBresciaVillanova/Divvy/issues/14)
+* [Radio button bug](https://github.com/JadenBresciaVillanova/Divvy/issues/13)
+* [Fake item generation bug](https://github.com/JadenBresciaVillanova/Divvy/issues/14)
 
 
 #  Project Retrospective
