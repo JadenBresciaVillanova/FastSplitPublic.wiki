@@ -1,5 +1,5 @@
 ## Final Poster
-[Divvy_Poster_Blurred](https://github.com/user-attachments/assets/d3f7c900-820b-4b13-a853-d7ce63bd2e6a)
+[Divvy_Poster](https://github.com/user-attachments/assets/d3f7c900-820b-4b13-a853-d7ce63bd2e6a)
 
 
 ## Project Management
