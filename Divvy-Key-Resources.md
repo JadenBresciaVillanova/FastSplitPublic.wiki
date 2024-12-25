@@ -1,12 +1,11 @@
 ## Final Poster
 [Divvy_Poster](https://github.com/user-attachments/assets/d3f7c900-820b-4b13-a853-d7ce63bd2e6a)
 
-
 ## Project Management
 [Project Management](https://github.com/users/JadenBresciaVillanova/projects/4)
 
 ## Final Demo Video
-[Demo Video](https://villanova-my.sharepoint.com/personal/koberm01_villanova_edu/_layouts/15/onedrive.aspx?e=5%3A2c132c7f2e714aedb875b933a4331382&sharingv2=true&fromShare=true&at=9&CT=1733877184453&OR=OWA%2DNT%2DMail&CID=4fc6b501%2D9f3a%2D66b7%2D84c4%2D2d767c7e1ed1&id=%2Fpersonal%2Fkoberm01%5Fvillanova%5Fedu%2FDocuments%2F2024%20Senior%20Projects%2F9%2DDivvy&FolderCTID=0x012000B70BE31F53831540A470AE4DBB616FA0&view=0) 
+[Demo Video](https://drive.google.com/file/d/1no2jdNaksYUIoHvHWFdyEWXoQArlFvnG/view?usp=sharing) 
 
 # Requirements
 ## 2.1 Key User Stories
@@ -18,20 +17,22 @@
 | As a user, I want the OCR to be able to read receipts of up to 100 items  | Met  |
 | As a college student, I want to be able to easily send my share of the bill via venmo or zelle to my roommates.  | Met, venmo integrated  |
 
-
-## Requirements Analysis Artifact
-[Interview with Stakeholder](https://github.com/CSC4790-Fall2024-Org/Grocery-Receipt-App/wiki/Release-1-Documentation#7-interview-with-stakeholder)
-
 # 5. Design
 ## Design Narrative
 For our final marketecture diagram, we chose to switch from a vertical layout to a horizontal layout with each major component having origin and destination arrows to show the flow of our mobile app. The app first begins with a connection of our React Native code to expo go through a command line instruction and then proceeds to send a photo of a grocery receipt to an S3 Bucket (divvybucket1) to AWS Textract, an OCR tool, to pull the text off of the receipt which then gets sent back to the app. From there, the raw text is sent to a DyanmoDB to be stored and then it is sent to Google AI where Google AI outputs a json like object which is processed in our React Native code so that the user can see the list of items, assign responsibility, and then go to the venmo payment page. On the venmo payment page, they choose who paid, define their venmo receipient's address, choose the method of sending and then we send a link through the phone's default messaging app with a link to pay on venmo. When the user clicks the link, it opens venmo on their phone with the entire payment process pre-filled so all they had to do is hit pay. 
 
 ## 5.2 Design Diagram
-[Diagram](https://github.com/CSC4790-Fall2024-Org/Grocery-Receipt-App/wiki/Diagram)
+[Design_Diagram](https://github.com/user-attachments/assets/17dd55e6-4752-4c1f-96b1-c93630e3521d)
 
 # 6. Implementation
 ## 6.1 Development Environment
-[Tech Stack](https://github.com/CSC4790-Fall2024-Org/Grocery-Receipt-App/wiki/Tech-Stack)
+* React Native
+* Expo Go
+* JavaScript
+* HTML & CSS
+* Google AI
+* Amazon Textract
+* Venmo API
 
 ## 6.2 Implementation Challenges
 One of the biggest obstacles we ran into during implementation was getting some of the styling to work across all different devices. All 3 of our mobile devices have different widths, and the styling only worked as intended on some of the devices. We had to rewrite our styling and architecture for the summary page in order to account for this.
@@ -91,7 +92,10 @@ Another code snippet that is important is the Venmo link generation:
 
 
 ## 6.4 User Interface
-[Photos of user interface](https://github.com/CSC4790-Fall2024-Org/Grocery-Receipt-App/wiki/User-interface-photos)
+1. Home / Upload Page: [Divvy_Home_Page](https://github.com/user-attachments/assets/0bda7f7f-c690-40e8-bd25-9aa4363fb8ee)
+2. Items Page: [Divvy_Items_Page](https://github.com/user-attachments/assets/dac93d15-cefb-4245-89a0-0977bef89055)
+3. Breakdown Page: [Divvy_Breakdown_Page](https://github.com/user-attachments/assets/9d212419-3a42-46c7-b81b-d275542425b8)
+4. Venmo Modal: [Divvy_Venmo_Modal](https://github.com/user-attachments/assets/16c03d76-1e67-4eca-b49a-848e6129a8d0)
 
 # 7. Testing
 ## 7.1 Test Scenarios
