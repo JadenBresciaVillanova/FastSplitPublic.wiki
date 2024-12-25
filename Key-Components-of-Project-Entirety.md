@@ -1,5 +1,5 @@
 ## Final Poster
-![Divvy_Poster](https://github.com/user-attachments/assets/a3c9c8c6-4c95-45f9-b2c8-096f0f2cfe39)
+[Divvy_Poster](https://github.com/user-attachments/assets/a3c9c8c6-4c95-45f9-b2c8-096f0f2cfe39)
 
 ## Project Management
 [Project Management](https://github.com/orgs/CSC4790-Fall2024-Org/projects/12)
