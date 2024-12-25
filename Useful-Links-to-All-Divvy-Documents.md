@@ -1,20 +1,13 @@
-# 1. Final Artifacts
-## 1.1 Final Abstract
-[Abstract](https://github.com/CSC4790-Fall2024-Org/final-presentation-2024/blob/main/abstract/Divvy%20Abstract.txt)
-
-## 1.2 Final Poster
+## Final Poster
 [Poster](https://github.com/CSC4790-Fall2024-Org/final-presentation-2024/blob/main/poster/Divvy%20Poster.JPG)
 
-## 1.3 Lightning Talk
-[Lightning Talk](https://github.com/CSC4790-Fall2024-Org/final-presentation-2024/blob/main/lightning-talk/Lightning%20Talk%20Slides%20-%20Grocery%20Receipt%20App%20-%20Jaden%2C%20Mark%2C%20Luke.pptx)
-
-## 1.4 Project Management
+## Project Management
 [Project Management](https://github.com/orgs/CSC4790-Fall2024-Org/projects/12)
 
-## 1.5 Final Demo Video
+## Final Demo Video
 [Demo Video](https://villanova-my.sharepoint.com/personal/koberm01_villanova_edu/_layouts/15/onedrive.aspx?e=5%3A2c132c7f2e714aedb875b933a4331382&sharingv2=true&fromShare=true&at=9&CT=1733877184453&OR=OWA%2DNT%2DMail&CID=4fc6b501%2D9f3a%2D66b7%2D84c4%2D2d767c7e1ed1&id=%2Fpersonal%2Fkoberm01%5Fvillanova%5Fedu%2FDocuments%2F2024%20Senior%20Projects%2F9%2DDivvy&FolderCTID=0x012000B70BE31F53831540A470AE4DBB616FA0&view=0) 
 
-# 2. Requirements
+# Requirements
 ## 2.1 Key User Stories
 | User Story | Status |
 |------------------|------------------|
@@ -25,17 +18,11 @@
 | As a college student, I want to be able to easily send my share of the bill via venmo or zelle to my roommates.  | Met, venmo integrated  |
 
 
-## 2.2 Requirements Analysis Artifact
+## Requirements Analysis Artifact
 [Interview with Stakeholder](https://github.com/CSC4790-Fall2024-Org/Grocery-Receipt-App/wiki/Release-1-Documentation#7-interview-with-stakeholder)
 
-# 3. Scope Adjustments
-One of the things we were most unsure about when we started our project was scope. Since a lot of the technologies that we planned on using were new, we were not certain of what we could get done in the few months that we had. Our initial scope had users being able to upload a receipt and split it amongst however many people they wanted to. We thought that adding Venmo integration would be an additional step. However, once we were able to get Amazon Textract integrated properly and our Google AI Prompt perfected, we added Venmo back into our shallow trench and 
-
-# 4. Risks
-[Risks](https://github.com/CSC4790-Fall2024-Org/Grocery-Receipt-App/wiki/Release-1-Documentation#2-risk-identification-and-mitigation-plans)
-
 # 5. Design
-## 5.1 Design Narrative
+## Design Narrative
 For our final marketecture diagram, we chose to switch from a vertical layout to a horizontal layout with each major component having origin and destination arrows to show the flow of our mobile app. The app first begins with a connection of our React Native code to expo go through a command line instruction and then proceeds to send a photo of a grocery receipt to an S3 Bucket (divvybucket1) to AWS Textract, an OCR tool, to pull the text off of the receipt which then gets sent back to the app. From there, the raw text is sent to a DyanmoDB to be stored and then it is sent to Google AI where Google AI outputs a json like object which is processed in our React Native code so that the user can see the list of items, assign responsibility, and then go to the venmo payment page. On the venmo payment page, they choose who paid, define their venmo receipient's address, choose the method of sending and then we send a link through the phone's default messaging app with a link to pay on venmo. When the user clicks the link, it opens venmo on their phone with the entire payment process pre-filled so all they had to do is hit pay. 
 
 ## 5.2 Design Diagram
@@ -116,8 +103,6 @@ Another code snippet that is important is the Venmo link generation:
 [Radio button bug](https://github.com/orgs/CSC4790-Fall2024-Org/projects/12/views/1?pane=issue&itemId=90460556&issue=CSC4790-Fall2024-Org%7CGrocery-Receipt-App%7C51)
 [Fake item generation bug](https://github.com/orgs/CSC4790-Fall2024-Org/projects/12/views/1?pane=issue&itemId=90460640&issue=CSC4790-Fall2024-Org%7CGrocery-Receipt-App%7C52)
 
-# 8. Future Plans
-We hope to release this to the app store. Luke will spend extra time on this in the Spring and researching what we need to change in order to get it ready for the app store. Some of the things that we will look into changing is the way we use textract and Google AI. Both of these services become paid services once we reach a certain number of uses per minute or per month. One thing that we may look into is training our own model on the images that we have been testing on since they are all stored in our S3 bucket with the responses that Google AI is giving us so that in the future we do not need to rely on Google AI and pay for their services.
 
 # 9. Project Retrospective
 ## 9.1 Reflection
@@ -128,6 +113,3 @@ We hope to release this to the app store. Luke will spend extra time on this in 
 ## 9.2 Curriculum
 - Which topics were most useful for your senior project: Platform Based Computing (React Native Development/Expo Go/Passing Info Page to Page), Software Engineering (Agile Development/Teamwork), Applied Machine Learning (Implementing AI into Code) 
 - Are there any additional topics you recommend for inclusion in the course: Researching and Connecting APIs to your Mobile App, 
-
-## 9.3 Advice
-- Before you decide on a project idea find a project idea that really pulls you (don't do it if you're half sold), if you intend to use a service that has an available AI tool that knows the docs definitely use it (we wouldn't have been able to connect AWS as easily without Amazon Q), before you code any DS structure or follow a styling path flush out all possible options.
